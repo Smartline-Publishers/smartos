@@ -2,6 +2,7 @@ import { ClerkProvider } from "@clerk/nextjs";
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import { OrgProvider } from "@/hooks/use-org";
+import PwaInstallBanner from "@/components/PwaInstallBanner";
 import { ClerkTokenSync } from "@/components/ClerkTokenSync";
 import { ThemeProvider } from "@/hooks/use-theme";
 import "./globals.css";
@@ -10,8 +11,20 @@ const inter = Inter({ subsets: ["latin"], display: "swap" });
 
 export const metadata: Metadata = {
   title: "SmartOS | Smartline Publishers",
-  description: "SmartOS publishing operations",
+  description: "SmartOS publishing operations platform for Smartline Publishers.",
+  openGraph: {
+    title: "SmartOS | Smartline Publishers",
+    description: "SmartOS publishing operations platform for Smartline Publishers.",
+    type: "website",
+    siteName: "SmartOS",
+  },
+  twitter: {
+    card: "summary",
+    title: "SmartOS | Smartline Publishers",
+    description: "SmartOS publishing operations platform for Smartline Publishers.",
+  },
   icons: [
+    { rel: "icon", type: "image/svg+xml", url: "/favicon.svg" },
     { rel: "icon", type: "image/png", sizes: "16x16", url: "/favicon-16x16.png" },
     { rel: "icon", type: "image/png", sizes: "32x32", url: "/favicon-32x32.png" },
     { rel: "icon", type: "image/png", sizes: "192x192", url: "/icons/icon-192.png" },
@@ -53,6 +66,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <ThemeProvider>
           <OrgProvider>{children}</OrgProvider>
           </ThemeProvider>
+          <PwaInstallBanner />
           <script
           dangerouslySetInnerHTML={{
           __html: `
